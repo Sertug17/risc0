@@ -88,15 +88,9 @@ impl Paths {
 
     pub fn parse_version_from_path(dir_name: &str, component: &Component) -> Option<Version> {
         fn extract_version(version_part: &str) -> Option<Version> {
-            let segments: Vec<&str> = version_part.split('-').collect();
-            match segments.len() {
-                1 => Version::parse(version_part).ok(),
-                2 | 3 => {
-                    let version_with_pre = format!("{}-{}", segments[0], segments[1]);
-                    Version::parse(&version_with_pre).ok()
-                }
-                _ => None,
-            }
+            // semver permits hyphens within pre-release identifiers, and the
+            // caller already isolates the version substring, so parse directly.
+            Version::parse(version_part).ok()
         }
 
         if dir_name.starts_with("r0.") && component == &Component::RustToolchain {
