@@ -228,6 +228,17 @@ mod tests {
     }
 
     #[test]
+    fn test_get_and_parse_new_format_version_multi_hyphen_prerelease() {
+        // Regression for #3789: a pre-release containing more than one hyphen
+        // must be preserved in full, not truncated at the first hyphen.
+        test_version_dir_parse_and_find(
+            Component::CargoRiscZero,
+            "v1.2.1-rc.0-build.1-cargo-risczero-aarch64-apple-darwin",
+            Version::parse("1.2.1-rc.0-build.1").unwrap(),
+        );
+    }
+
+    #[test]
     fn test_get_and_parse_new_rust_format_version() {
         test_version_dir_parse_and_find(
             Component::RustToolchain,
